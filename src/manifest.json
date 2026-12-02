@@ -2,7 +2,7 @@
   "name": "Aurora OS — Projeto Aurora",
   "short_name": "Aurora OS",
   "description": "Investigação digital narrativa do Projeto Aurora.",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
   "orientation": "landscape",

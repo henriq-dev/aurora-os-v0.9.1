@@ -1,4 +1,4 @@
 {
   "outputDirectory": "src",
-  "cleanUrls": true
+  "cleanUrls": false
 }
