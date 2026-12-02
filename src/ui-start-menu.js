@@ -13,8 +13,9 @@
   const save = () => { try { localStorage.setItem(key, JSON.stringify(prefs)); } catch { /* modo privado */ } };
   const sync = () => {
     document.querySelectorAll('[name="player"]').forEach((input) => { input.checked = input.value === prefs.player; });
-    $('difficulty').value = prefs.difficulty; $('graphics').value = prefs.graphics;
-    $('music-volume').value = prefs.music; $('sfx-volume').value = prefs.sfx; $('mute-audio').checked = prefs.muted;
+    const difficulty = $('difficulty'); const graphics = $('graphics'); const musicVolume = $('music-volume'); const sfxVolume = $('sfx-volume'); const muteAudio = $('mute-audio');
+    if (difficulty) difficulty.value = prefs.difficulty; if (graphics) graphics.value = prefs.graphics;
+    if (musicVolume) musicVolume.value = prefs.music; if (sfxVolume) sfxVolume.value = prefs.sfx; if (muteAudio) muteAudio.checked = prefs.muted;
     if (window.KatanaMusic) KatanaMusic.volume = prefs.muted ? 0 : prefs.music;
     document.body.dataset.graphics = prefs.graphics;
   };
@@ -40,6 +41,21 @@
   window.addEventListener('beforeinstallprompt', (event) => { event.preventDefault(); deferredPrompt = event; $('install-app').classList.remove('hidden'); });
   $('install-app').addEventListener('click', async () => { if (!deferredPrompt) return; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; $('install-app').classList.add('hidden'); });
   window.addEventListener('appinstalled', () => $('install-app').classList.add('hidden'));
-  if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('./sw.js').catch(() => {});
+  let registration = null; let updateReady = false;
+  const showUpdate = () => $('update-app').classList.remove('hidden');
+  const watchUpdates = async () => {
+    if (!('serviceWorker' in navigator) || location.protocol === 'file:') return;
+    try {
+      registration = await navigator.serviceWorker.register('./sw.js');
+      if (registration.waiting) showUpdate();
+      registration.addEventListener('updatefound', () => {
+        const worker = registration.installing;
+        worker?.addEventListener('statechange', () => { if (worker.state === 'installed' && navigator.serviceWorker.controller) showUpdate(); });
+      });
+      navigator.serviceWorker.addEventListener('controllerchange', () => { if (updateReady) location.reload(); });
+    } catch { /* PWA opcional em ambientes sem Service Worker */ }
+  };
+  $('update-app').addEventListener('click', async () => { if (!registration) return; await registration.update(); if (!registration.waiting) return; updateReady = true; $('update-app').textContent = 'Atualizando…'; registration.waiting.postMessage({ type: 'SKIP_WAITING' }); });
+  watchUpdates();
   sync(); window.AuroraSession = { state, prefs, startGame, pause, resume, showMenu };
 })();
