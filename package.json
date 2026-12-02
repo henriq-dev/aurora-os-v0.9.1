@@ -1,0 +1,16 @@
+{
+  "name": "katana-os",
+  "version": "0.9.1",
+  "description": "Aurora OS — desktop investigativo fictício",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "prestart": "node node_modules/electron/install.js",
+    "test": "node scripts/check.mjs",
+    "build": "node scripts/check.mjs",
+    "smoke": "node scripts/check.mjs"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "aurora-001",
+  "title": "O Contato",
+  "briefing": "Mira afirma que a Aurora não encerrou sua operação. Os registros locais sugerem que alguém apagou a verdade.",
+  "objectives": [
+    { "id": "receive_contact", "label": "Ler a mensagem de Mira", "required": true },
+    { "id": "read_report", "label": "Ler o relatório de encerramento", "required": true },
+    { "id": "inspect_log", "label": "Analisar o registro de acesso", "required": true },
+    { "id": "decode_message", "label": "Decodificar a mensagem Aurora", "required": true },
+    { "id": "solve_binary", "label": "Resolver o código binário", "required": true },
+    { "id": "solve_logic", "label": "Resolver a sequência lógica", "required": true },
+    { "id": "connect_evidence", "label": "Relacionar as pistas no NetMap", "required": true }
+  ]
+}

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:" />
+  <title>Aurora OS</title>
+  <link rel="stylesheet" href="styles/reset.css" />
+  <link rel="stylesheet" href="styles/variables.css" />
+  <link rel="stylesheet" href="styles/shell.css" />
+  <link rel="stylesheet" href="styles/apps.css" />
+  <link rel="stylesheet" href="styles/theme.css" />
+  <link rel="stylesheet" href="styles/menu.css" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#07111e" />
+</head>
+<body>
+  <div id="boot-screen" class="boot-screen">
+    <div class="boot-title">AURORA OS</div>
+    <div class="boot-subtitle">Carregando Projeto Aurora...</div>
+    <div class="boot-progress"><span></span></div>
+  </div>
+
+  <section id="main-menu" class="main-menu hidden" aria-labelledby="menu-title">
+    <div class="menu-copy">
+      <span class="menu-kicker">Sistema Aurora // acesso local</span>
+      <h1 id="menu-title" class="menu-title">AURORA<br><span>OS</span></h1>
+      <p class="menu-subtitle">Uma investigação digital sobre arquivos apagados, conexões clandestinas e a verdade por trás do Projeto Aurora.</p>
+      <div class="menu-status"><span>núcleo online</span><span>modo offline pronto</span></div>
+    </div>
+    <div class="menu-panel">
+      <div class="menu-panel-head"><div><small>PAINEL DE CONTROLE</small><h2>Iniciar operação</h2></div><small>v0.9.1</small></div>
+      <div class="menu-actions">
+        <button class="menu-button primary" data-action="start"><span>Jogar / iniciar partida</span><span class="arrow">→</span></button>
+        <button class="menu-button" data-action="character"><span>Selecionar operador</span><span class="arrow">+</span></button>
+        <button class="menu-button" data-action="settings"><span>Configurações do sistema</span><span class="arrow">⚙</span></button>
+      </div>
+      <div class="menu-secondary"><button class="menu-button" data-action="credits">Créditos</button><button id="install-app" class="menu-install hidden" type="button">Instalar App</button></div>
+      <div class="menu-socials"><a href="https://github.com/henriq-dev" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.instagram.com/ribeiro.artts/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></div>
+    </div>
+  </section>
+
+  <div id="menu-modal" class="menu-modal hidden" role="dialog" aria-modal="true" aria-label="Painel do menu"><div class="menu-modal-card"></div></div>
+  <div id="pause-layer" class="pause-layer hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title"><div class="pause-card"><h2 id="pause-title">Operação pausada</h2><p>O estado da investigação está seguro. Escolha como continuar.</p><div class="pause-actions"><button id="resume-game" class="menu-button primary">Continuar investigação <span class="arrow">→</span></button><button id="pause-menu" class="menu-button">Voltar ao Menu Principal <span class="arrow">↩</span></button></div></div></div>
+
+  <main id="desktop" class="desktop hidden" aria-label="Aurora OS">
+    <div class="desktop-wallpaper"></div>
+    <div id="stage" class="stage">
+      <aside class="sidebar panel">
+        <div class="brand"><span class="brand-logo" data-icon="cube-solid"></span><div><strong>Aurora OS</strong><small>Investigação Digital</small></div></div>
+        <nav>
+          <button class="nav-item active" data-app="home"><span data-icon="home-solid"></span>Inicio</button>
+          <button class="nav-item " data-app="files"><span data-icon="folder-solid"></span>Arquivos</button>
+          <button class="nav-item " data-app="terminal"><span data-icon="terminal-solid"></span>Terminal</button>
+          <button class="nav-item " data-app="netmap"><span data-icon="network-solid"></span>Mapa de Rede</button>
+          <button class="nav-item " data-app="evidence"><span data-icon="clue-solid"></span>Pistas</button>
+          <button class="nav-item " data-app="settings"><span data-icon="gear-solid"></span>Configurações</button>
+          <button class="nav-item" id="quit"><span data-icon="exit-solid"></span><em>Sair</em></button>
+        </nav>
+        <section class="case">
+          <div class="case-head"><span class="case-logo" data-icon="delta"></span><strong>Projeto <b>Aurora</b></strong></div>
+          <p>Uma organização misteriosa está escondendo informações importantes. Descubra a verdade.</p>
+          <div class="case-risk"><strong>Risco Atual</strong><div class="risk-row"><div class="risk-bar"><span id="risk-bar"></span></div><b id="risk-value">34%</b></div></div>
+          <button class="case-goals" data-app="objectives" title="Ver objetivos detalhados">
+            <strong>Objetivos</strong>
+            <span id="goal-files">Analisar os arquivos do sistema</span>
+            <span id="goal-link">Conectar às pistas encontradas</span>
+            <span id="goal-truth">Revelar a verdade sobre a Aurora</span>
+          </button>
+        </section>
+      </aside>
+
+      <header class="topbar panel">
+        <span>Você está investigando os <button class="inline-link" data-app="files">arquivos do sistema Aurora</button>.</span>
+        <button class="next-step" id="next-step"></button>
+        <button class="found" data-app="evidence" id="found">0 pistas encontradas</button>
+        <button class="top-button" data-app="messages" title="Mensagens"><span data-icon="bell-solid"></span><i id="unread"></i></button>
+        <button class="top-button" data-app="settings" title="Configurações"><span data-icon="gear-solid"></span></button><button id="pause-game" title="Pausar investigação">Pausa</button>
+        <span id="clock">21:47</span>
+      </header>
+
+      <section id="window-layer" class="window-layer"></section>
+
+      <section class="connection panel">
+        <header><span data-icon="network-solid"></span>Conexão Estabelecida</header>
+        <button data-app="netmap" title="Abrir Mapa de Rede"><span class="ok-ring">✓</span><span><strong>Servidor <em>Aurora</em></strong><small>Acesso autorizado.</small></span><span class="signal" data-icon="bars"></span></button>
+      </section>
+
+      <footer class="taskbar">
+        <button class="start" data-app="home" title="Área de trabalho"><span data-icon="cube-solid"></span></button>
+        <form id="search-form" class="task-search"><span data-icon="search"></span><input id="search-input" list="search-list" placeholder="Digite aqui para pesquisar..." autocomplete="off" /><datalist id="search-list"></datalist></form>
+        <button class="pin yellow" data-app="files" title="Arquivos"><span data-icon="folder-solid"></span></button>
+        <button class="pin" data-app="terminal" title="Terminal"><span data-icon="terminal-solid"></span></button>
+        <button class="pin blue" data-app="netmap" title="Mapa de Rede"><span data-icon="globe"></span></button>
+        <button class="pin blue current" data-app="evidence" title="Evidências"><span data-icon="shield-solid"></span></button>
+        <div class="tray"><span data-icon="chevron"></span><span data-icon="wifi"></span><button id="music-button" class="music-button" title="Trilha sonora"><span data-icon="volume"></span><b>Música</b></button><time><span id="date">14/11/2026</span><span id="tray-clock">21:47</span></time></div>
+      </footer>
+      <div id="music-menu" class="music-menu panel hidden"></div>
+      <div id="game-over" class="game-over hidden" role="alertdialog" aria-labelledby="game-over-title">
+        <div class="panel"><h2 id="game-over-title">Conexão perdida</h2><p>A Aurora rastreou o seu acesso. Suas pistas foram preservadas, mas é preciso reconectar.</p><button id="retry" class="button primary">Tentar de novo</button></div>
+      </div>
+      <div id="toast-region" class="toast-region" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <template id="window-template">
+    <article class="app-window">
+      <div class="window-titlebar">
+        <div class="window-title"><span class="window-icon"></span><strong></strong></div>
+        <div class="window-controls">
+          <button data-action="minimize" aria-label="Minimizar">—</button>
+          <button data-action="maximize" aria-label="Maximizar">□</button>
+          <button data-action="close" aria-label="Fechar">×</button>
+        </div>
+      </div>
+      <div class="window-body"></div>
+    </article>
+  </template>
+
+  <script src="services/virtual-filesystem.js"></script>
+  <script src="core/event-bus.js"></script>
+  <script src="core/save-manager.js"></script>
+  <script src="core/game-state.js"></script>
+  <script src="core/mission-manager.js"></script>
+  <script src="core/evidence-manager.js"></script>
+  <script src="core/progress-manager.js"></script>
+  <script src="core/game-core.js"></script>
+  <script src="desktop/icons.js"></script>
+  <script src="desktop/window-manager.js"></script>
+  <script src="apps/files.js"></script>
+  <script src="apps/terminal.js"></script>
+  <script src="apps/evidence.js"></script>
+  <script src="apps/investigation.js"></script>
+  <script src="apps/system.js"></script>
+  <script src="desktop/desktop.js"></script>
+  <script src="audio/music.js"></script>
+  <script src="desktop/player.js"></script>
+  <script src="ui-start-menu.js"></script>
+</body>
+</html>
